@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Sachin Sir | MK Team</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --gold: #d6a84b;
+        --lightgold: #ffe8a3;
+        --darkgold: #8f6421;
+      }
+
+      body {
+        background: #050505;
+        color: #f7d98b;
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+      }
+
+      .screen {
+        position: absolute;
+        inset: 0;
+        min-height: 100vh;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+        overflow-y: auto;
+        background: radial-gradient(
+          ellipse at center,
+          #21180b 0%,
+          #090806 48%,
+          #020202 100%
+        );
+      }
+
+      .screen.active {
+        display: flex;
+        animation: screenIn 1.2s ease;
+      }
+
+      @keyframes screenIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .gold {
+        color: var(--lightgold);
+        text-shadow:
+          0 0 10px #d6a84b,
+          0 0 35px #a87928;
+      }
+
+      .eyebrow {
+        letter-spacing: 7px;
+        font-size: 12px;
+        color: #d5b46d;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+      }
+
+      h1,
+      h2 {
+        font-family: "Cinzel", serif;
+      }
+
+      h1 {
+        font-size: clamp(38px, 8vw, 85px);
+        line-height: 1.2;
+        font-weight: 500;
+      }
+
+      h2 {
+        font-size: clamp(28px, 5vw, 55px);
+        font-weight: 500;
+      }
+
+      .subtitle {
+        color: #d0c3a6;
+        font-size: 14px;
+        letter-spacing: 3px;
+        margin-top: 22px;
+      }
+
+      .gold-line {
+        height: 1px;
+        width: 130px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 25px auto;
+      }
+
+      button {
+        background: linear-gradient(135deg, #f8df9d, #b98128, #f5d785);
+        border: none;
+        color: #1a1004;
+        padding: 15px 36px;
+        border-radius: 3px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        cursor: pointer;
+        margin-top: 35px;
+        transition: 0.4s;
+        box-shadow: 0 0 25px #c99a3b55;
+      }
+
+      button:hover {
+        transform: translateY(-5px) scale(1.04);
+        box-shadow: 0 0 35px #f5d78599;
+      }
+
+      /* GOLD PARTICLES */
+
+      #particles {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .particle {
+        position: absolute;
+        background: #f7d98b;
+        border-radius: 50%;
+        box-shadow: 0 0 12px #e5b54e;
+        animation: floatUp linear infinite;
+        opacity: 0.7;
+      }
+
+      @keyframes floatUp {
+        from {
+          transform: translateY(110vh) scale(0.4);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.8;
+        }
+        to {
+          transform: translateY(-10vh) scale(1.3);
+          opacity: 0;
+        }
+      }
+
+      /* WELCOME */
+
+      .crown {
+        font-size: 55px;
+        margin-bottom: 25px;
+        animation: crownFloat 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 20px #e8bd62);
+      }
+
+      @keyframes crownFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-4deg);
+        }
+        50% {
+          transform: translateY(-15px) rotate(4deg);
+        }
+      }
+
+      .welcome-title {
+        animation: titleGlow 3s infinite alternate;
+      }
+
+      @keyframes titleGlow {
+        from {
+          text-shadow: 0 0 10px #a87928;
+        }
+        to {
+          text-shadow:
+            0 0 35px #ffdb86,
+            0 0 70px #a87928;
+        }
+      }
+
+      /* COUNTDOWN */
+
+      .count-number {
+        font-family: "Cinzel", serif;
+        font-size: clamp(100px, 25vw, 180px);
+        color: #ffe8a3;
+        text-shadow: 0 0 30px #d6a84b;
+        animation: countPulse 0.9s ease;
+      }
+
+      @keyframes countPulse {
+        0% {
+          transform: scale(2);
+          opacity: 0;
+        }
+        60% {
+          transform: scale(0.85);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* NAME REVEAL */
+
+      .name {
+        font-size: clamp(40px, 8vw, 90px);
+        background: linear-gradient(90deg, #8d6220, #fff0b8, #c18a2e, #fff0b8);
+        background-size: 300%;
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+        animation:
+          shine 4s linear infinite,
+          nameEnter 2s ease;
+      }
+
+      @keyframes shine {
+        to {
+          background-position: 300%;
+        }
+      }
+
+      @keyframes nameEnter {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .message {
+        max-width: 650px;
+        color: #d6c8a9;
+        line-height: 2;
+        font-size: 15px;
+        margin-top: 25px;
+      }
+
+      /* APPRECIATION */
+
+      .appreciation {
+        max-width: 720px;
+        width: 100%;
+        padding: 35px;
+        border: 1px solid #b98a37;
+        background: linear-gradient(145deg, #171208, #080706);
+        box-shadow:
+          0 0 50px #c4943822,
+          inset 0 0 25px #c4943811;
+        animation: cardReveal 1.5s ease;
+      }
+
+      @keyframes cardReveal {
+        from {
+          opacity: 0;
+          transform: scale(0.8) rotateX(20deg);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) rotateX(0);
+        }
+      }
+
+      .appreciation p {
+        color: #d9cba9;
+        line-height: 2.1;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+
+      /* GIFT */
+
+      .gift {
+        font-size: 100px;
+        cursor: pointer;
+        margin-top: 35px;
+        animation: giftBounce 2s infinite;
+        filter: drop-shadow(0 0 20px #d6a84b);
+      }
+
+      @keyframes giftBounce {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-5deg);
+        }
+        50% {
+          transform: translateY(-18px) rotate(5deg);
+        }
+      }
+
+      .gift-text {
+        font-size: 13px;
+        letter-spacing: 3px;
+        color: #e4c57e;
+        margin-top: 20px;
+      }
+
+      /* FINALE */
+
+      .cake {
+        font-size: 110px;
+        animation: cakeFloat 2s ease-in-out infinite;
+        filter: drop-shadow(0 0 25px #d6a84b);
+      }
+
+      @keyframes cakeFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .final-message {
+        max-width: 700px;
+        color: #e6d4ad;
+        line-height: 2;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+
+      .team-signature {
+        font-family: "Cinzel", serif;
+        color: #ffe8a3;
+        font-size: 17px;
+        letter-spacing: 2px;
+        margin-top: 25px;
+        text-shadow: 0 0 15px #d6a84b;
+      }
+
+      /* FIREWORKS */
+
+      .firework {
+        position: fixed;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #ffe8a3;
+        box-shadow: 0 0 15px #f7cf6b;
+        pointer-events: none;
+        z-index: 20;
+        animation: explode 1.4s ease-out forwards;
+      }
+
+      @keyframes explode {
+        from {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        to {
+          transform: translate(var(--x), var(--y)) scale(0);
+          opacity: 0;
+        }
+      }
+
+      .confetti {
+        position: fixed;
+        top: -20px;
+        width: 8px;
+        height: 13px;
+        z-index: 30;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(900deg);
+          opacity: 0;
+        }
+      }
+
+      footer {
+        position: absolute;
+        bottom: 18px;
+        color: #b59a61;
+        font-size: 10px;
+        letter-spacing: 2px;
+        width: 100%;
+        padding: 0 10px;
+      }
+
+      @media (max-width: 600px) {
+        .eyebrow {
+          letter-spacing: 4px;
+          font-size: 10px;
+        }
+
+        .message,
+        .final-message {
+          font-size: 13px;
+        }
+
+        .appreciation {
+          padding: 23px;
+        }
+
+        button {
+          padding: 13px 24px;
+          font-size: 11px;
+        }
+
+        .team-signature {
+          font-size: 14px;
+        }
+      }
+
+      .boss-photo {
+        width: 210px;
+        height: 210px;
+        padding: 7px;
+        margin: 20px auto 25px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #fff4c2, #c18b2e, #ffe9a0, #8f6421);
+        box-shadow:
+          0 0 20px #d6a84b,
+          0 0 45px #d6a84b88;
+        overflow: hidden;
+        animation: photoGlow 3s infinite alternate;
+      }
+
+      .boss-photo img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center top;
+        border: 3px solid #100c05;
+        box-sizing: border-box;
+      }
+
+      @keyframes photoGlow {
+        from {
+          box-shadow: 0 0 15px #d6a84b;
+        }
+        to {
+          box-shadow: 0 0 40px #ffe8a3;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="particles"></div>
+
+    <!-- SCREEN 1: ROYAL WELCOME -->
+
+    <section class="screen active" id="screen1">
+      <div class="crown">♛</div>
+
+      <div class="eyebrow">A Special Celebration By MK Team</div>
+
+      <h1 class="welcome-title gold">THE GOLDEN<br />CELEBRATION</h1>
+
+      <div class="gold-line"></div>
+
+      <p class="subtitle">A DAY AS SPECIAL AS YOU</p>
+
+      <button onclick="startCountdown()">ENTER THE CELEBRATION</button>
+
+      <footer>PROUDLY PRESENTED BY THE ENTIRE MK TEAM</footer>
+    </section>
+
+    <!-- SCREEN 2: COUNTDOWN -->
+
+    <section class="screen" id="screen2">
+      <div class="eyebrow">Something Wonderful Awaits</div>
+
+      <div class="count-number" id="countNumber">3</div>
+
+      <p class="subtitle">GET READY FOR THE GRAND REVEAL</p>
+    </section>
+
+    <!-- SCREEN 3: NAME REVEAL -->
+
+    <section class="screen" id="screen3">
+      <div class="crown">♛</div>
+
+      <div class="eyebrow">Today We Celebrate</div>
+      <div class="boss-photo">
+        <img src="sachinsir.jpeg" alt="Sachin Sir" />
+      </div>
+
+      <h1 class="name">SACHIN SIR</h1>
+
+      <div class="gold-line"></div>
+
+      <h2 class="gold">HAPPY BIRTHDAY!</h2>
+
+      <p class="message">
+        Today is not just another day. It is a celebration of an incredible
+        person whose leadership, dedication and inspiration make a difference
+        every day.
+      </p>
+
+      <button onclick="showScreen(4)">CONTINUE THE SURPRISE</button>
+    </section>
+
+    <!-- SCREEN 4: APPRECIATION MESSAGE -->
+
+    <section class="screen" id="screen4">
+      <div class="appreciation">
+        <div class="eyebrow">With Respect & Appreciation</div>
+
+        <h2 class="gold">A Note For You</h2>
+
+        <div class="gold-line"></div>
+
+        <p>Dear Sachin Sir,</p>
+
+        <p>
+          Your leadership is not just about guiding a team; it's about inspiring
+          people to believe in themselves and achieve more.
+        </p>
+
+        <p>
+          Your dedication, vision and constant support make a meaningful
+          difference. Today, we celebrate not only your birthday but also the
+          wonderful person and inspiring leader you are.
+        </p>
+
+        <p>
+          May the year ahead bring you great success, good health, happiness and
+          countless beautiful moments.
+        </p>
+
+        <h3 class="gold" style="margin-top: 30px; font-family: Cinzel">
+          YOU DESERVE THE VERY BEST!
+        </h3>
+
+        <div class="gold-line"></div>
+
+        <p style="color: #ffe8a3; font-family: Cinzel">
+          With warm wishes and heartfelt respect,
+        </p>
+
+        <h3 class="gold" style="margin-top: 12px; font-family: Cinzel">
+          THE ENTIRE MK TEAM
+        </h3>
+
+        <button onclick="showScreen(5)">A LITTLE SURPRISE AWAITS</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: SURPRISE GIFT -->
+
+    <section class="screen" id="screen5">
+      <div class="eyebrow">A Gift Wrapped With Good Wishes</div>
+
+      <h2 class="gold">Something Special For You</h2>
+
+      <div class="gift" onclick="openGift()">🎁</div>
+
+      <p class="gift-text">CLICK THE GIFT TO UNLOCK YOUR SURPRISE</p>
+
+      <div id="giftMessage" style="display: none; margin-top: 30px">
+        <h2 class="gold">A WISH FOR YOU!</h2>
+
+        <p class="message">
+          May your life always shine brighter than gold, your dreams turn into
+          reality and your journey be filled with endless reasons to smile.
+        </p>
+
+        <p class="message" style="color: #ffe8a3">
+          With love and best wishes,<br />
+          The Entire MK Team
+        </p>
+
+        <button onclick="showFinal()">LET'S CELEBRATE!</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: GRAND FINALE -->
+
+    <section class="screen" id="screen6">
+      <div class="eyebrow">The Grand Birthday Finale</div>
+
+      <div class="cake">🎂</div>
+
+      <h1 class="gold">HAPPY BIRTHDAY!</h1>
+
+      <div class="gold-line"></div>
+
+      <h2 class="name">SACHIN SIR</h2>
+
+      <p class="final-message">
+        Wishing you a year filled with new milestones, endless happiness, good
+        health and extraordinary success.
+        <br /><br />
+        Keep inspiring. Keep leading. Keep shining!
+        <br /><br />
+        May every day bring you something wonderful and every dream bring you
+        closer to success.
+      </p>
+
+      <div class="team-signature">
+        WITH LOVE & BEST WISHES
+        <br />
+        THE ENTIRE MK TEAM
+      </div>
+
+      <button onclick="replay()">REPLAY THE MAGIC ↻</button>
+
+      <footer>MADE WITH RESPECT & BEST WISHES — MK TEAM</footer>
+    </section>
+
+    <script>
+      let currentScreen = 1;
+      let celebrationStarted = false;
+      let fireworksTimer = null;
+      let countdownTimer = null;
+
+      /* SCREEN NAVIGATION */
+
+      function showScreen(number) {
+        document.querySelectorAll(".screen").forEach((screen) => {
+          screen.classList.remove("active");
+        });
+
+        document.getElementById("screen" + number).classList.add("active");
+
+        currentScreen = number;
+      }
+
+      /* COUNTDOWN */
+
+      function startCountdown() {
+        showScreen(2);
+
+        let count = 3;
+
+        const number = document.getElementById("countNumber");
+
+        number.textContent = count;
+
+        countdownTimer = setInterval(() => {
+          count--;
+
+          if (count > 0) {
+            number.textContent = count;
+
+            number.style.animation = "none";
+            void number.offsetWidth;
+            number.style.animation = "countPulse .9s ease";
+          } else {
+            clearInterval(countdownTimer);
+
+            number.textContent = "✦";
+
+            setTimeout(() => {
+              showScreen(3);
+            }, 900);
+          }
+        }, 1100);
+      }
+
+      /* OPEN GIFT */
+
+      function openGift() {
+        const gift = document.querySelector(".gift");
+
+        gift.style.transform = "scale(1.5) rotate(20deg)";
+        gift.style.opacity = "0";
+
+        setTimeout(() => {
+          document.getElementById("giftMessage").style.display = "block";
+
+          gift.style.display = "none";
+
+          launchConfetti(70);
+        }, 500);
+      }
+
+      /* GRAND FINALE */
+
+      function showFinal() {
+        showScreen(6);
+
+        if (!celebrationStarted) {
+          celebrationStarted = true;
+
+          launchConfetti(180);
+
+          startFireworks();
+        }
+      }
+
+      /* CONFETTI */
+
+      function launchConfetti(amount) {
+        const colors = ["#f5d785", "#d6a84b", "#fff1bd", "#ffffff", "#b98128"];
+
+        for (let i = 0; i < amount; i++) {
+          const piece = document.createElement("div");
+
+          piece.className = "confetti";
+
+          piece.style.left = Math.random() * 100 + "vw";
+
+          piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+          piece.style.animationDuration = 3 + Math.random() * 4 + "s";
+
+          piece.style.animationDelay = Math.random() * 2 + "s";
+
+          document.body.appendChild(piece);
+
+          setTimeout(() => piece.remove(), 9000);
+        }
+      }
+
+      /* GOLDEN FIREWORKS */
+
+      function startFireworks() {
+        fireworksTimer = setInterval(() => {
+          if (currentScreen !== 6) return;
+
+          const centerX = Math.random() * window.innerWidth;
+
+          const centerY = Math.random() * window.innerHeight * 0.7;
+
+          for (let i = 0; i < 35; i++) {
+            const spark = document.createElement("div");
+
+            spark.className = "firework";
+
+            const angle = (Math.PI * 2 * i) / 35;
+
+            const distance = 50 + Math.random() * 100;
+
+            spark.style.left = centerX + "px";
+
+            spark.style.top = centerY + "px";
+
+            spark.style.setProperty("--x", Math.cos(angle) * distance + "px");
+
+            spark.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+            document.body.appendChild(spark);
+
+            setTimeout(() => spark.remove(), 1500);
+          }
+        }, 700);
+
+        setTimeout(() => {
+          clearInterval(fireworksTimer);
+
+          fireworksTimer = null;
+        }, 20000);
+      }
+
+      /* FLOATING GOLD PARTICLES */
+
+      function createParticle() {
+        const particle = document.createElement("div");
+
+        particle.className = "particle";
+
+        const size = Math.random() * 4 + 2;
+
+        particle.style.width = size + "px";
+
+        particle.style.height = size + "px";
+
+        particle.style.left = Math.random() * 100 + "vw";
+
+        particle.style.animationDuration = 5 + Math.random() * 9 + "s";
+
+        document.getElementById("particles").appendChild(particle);
+
+        setTimeout(() => particle.remove(), 15000);
+      }
+
+      setInterval(createParticle, 180);
+
+      /* REPLAY */
+
+      function replay() {
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+        }
+
+        if (fireworksTimer) {
+          clearInterval(fireworksTimer);
+        }
+
+        location.reload();
+      }
+    </script>
+  </body>
+</html>
